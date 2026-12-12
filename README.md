@@ -4,13 +4,14 @@
 
 Built for the **BuildGood Ramadan Global Buildathon** (Track 03: Productivity).
 
+**[Live Demo → try-noora.vercel.app](https://try-noora.vercel.app)**
+
 ![Noora — Worship, Home & Make-Up](docs/preview.jpg)
 
 ---
 
 ## Application Architecture
 
-<!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], arrows are -->|"label"|, all subgraphs closed by end, ids unique -->
 ```mermaid
 flowchart TD
     subgraph Client["Client Layer - Vite 6 + React 18 PWA"]
@@ -64,7 +65,6 @@ flowchart TD
 
 ## Component Relationships
 
-<!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], arrows are -->|"label"|, all subgraphs closed by end, ids unique -->
 ```mermaid
 flowchart LR
     subgraph PresentationLayer["Presentation"]
@@ -110,6 +110,10 @@ flowchart LR
     cPartner -->|"calls"| cProxy
     cPortal -.->|"portals into phone frame"| cSheets
 ```
+
+---
+
+## Features
 
 A **Vite + React + TypeScript PWA** backed by lightweight Vercel Serverless proxies (`/api/*`) and persistent local-only state (`localStorage` — no account or cloud tracking required).
 
