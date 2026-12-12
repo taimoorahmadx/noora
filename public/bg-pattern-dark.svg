@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" fill="none">
+  <!-- Slender Crescent 1 (top-left) -->
+  <g transform="translate(22 18) rotate(-18)" opacity="0.11">
+    <path d="M12 1 A10 10 0 1 0 19 16 A7.6 7.6 0 1 1 12 1 Z" fill="#D8A56C" fill-opacity="0.25" stroke="#D8A56C" stroke-width="0.95" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Botanical Sprig 1 (top-center) -->
+  <g transform="translate(86 14) rotate(22)" stroke="#7FA58E" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.1">
+    <path d="M6 26 C5.5 18 7.5 10 11 3"/>
+    <path d="M6.4 20 C2.5 19.5 1 17 1.5 14.5 C4 14.8 6 16.8 6.4 20 Z" fill="#7FA58E" fill-opacity="0.16"/>
+    <path d="M6.8 18 C10.6 17.5 12.6 15.2 12.4 12.8 C9.8 13 7.6 15 6.8 18 Z" fill="#7FA58E" fill-opacity="0.16"/>
+    <path d="M7.6 13 C4.2 12.4 3 10.2 3.6 8 C6 8.6 7.3 10.5 7.6 13 Z" fill="#7FA58E" fill-opacity="0.16"/>
+    <path d="M8.6 11 C11.8 10.2 13.4 8.2 13 6 C10.6 6.6 9 8.5 8.6 11 Z" fill="#7FA58E" fill-opacity="0.16"/>
+    <path d="M11 3 C9.2 4.4 9 6.6 10 8 C11.8 6.8 12.4 4.8 11 3 Z" fill="#7FA58E" fill-opacity="0.16"/>
+  </g>
+
+  <!-- Mini Lantern 1 (right) -->
+  <g transform="translate(142 36) rotate(8)" stroke="#7FA58E" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.1">
+    <circle cx="10" cy="2.6" r="1.6"/>
+    <path d="M5.5 9.2 C5.5 6.4 7.5 4.5 10 4.5 C12.5 4.5 14.5 6.4 14.5 9.2 Z"/>
+    <path d="M4.2 9.2 H15.8"/>
+    <path d="M5.5 9.2 L4.4 20.2 C4.3 21.4 5.2 22.4 6.4 22.4 H13.6 C14.8 22.4 15.7 21.4 15.6 20.2 L14.5 9.2"/>
+    <path d="M6.2 22.4 L7 24.4 H13 L13.8 22.4"/>
+    <path d="M10 12.6 L11.4 15.6 L10 18.6 L8.6 15.6 Z" fill="#D8A56C" fill-opacity="0.45" stroke="#D8A56C" stroke-width="0.7"/>
+  </g>
+
+  <!-- Botanical Sprig 2 (bottom-left) -->
+  <g transform="translate(16 116) rotate(-26)" stroke="#7FA58E" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.1">
+    <path d="M6 25 C5.8 17 7.6 10 10.5 3"/>
+    <path d="M6.4 19.5 C3 19 1.6 16.8 2 14.5 C4.3 14.8 6 16.8 6.4 19.5 Z" fill="#7FA58E" fill-opacity="0.16"/>
+    <path d="M6.8 17.5 C10.4 17 12.2 14.8 12 12.4 C9.6 12.6 7.5 14.6 6.8 17.5 Z" fill="#7FA58E" fill-opacity="0.16"/>
+    <path d="M7.8 12.5 C4.8 12 3.8 9.8 4.4 7.8 C6.4 8.2 7.5 10 7.8 12.5 Z" fill="#7FA58E" fill-opacity="0.16"/>
+    <path d="M8.8 10.6 C11.6 10 13 8 12.6 5.8 C10.4 6.4 9 8.2 8.8 10.6 Z" fill="#7FA58E" fill-opacity="0.16"/>
+  </g>
+
+  <!-- Mini Lantern 2 (center) -->
+  <g transform="translate(76 82) rotate(-10)" stroke="#7FA58E" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.09">
+    <circle cx="10" cy="2.6" r="1.5"/>
+    <path d="M5.6 9 C5.6 6.3 7.6 4.5 10 4.5 C12.4 4.5 14.4 6.3 14.4 9 Z"/>
+    <path d="M4.4 9 H15.6"/>
+    <path d="M5.6 9 L4.6 19.8 C4.5 21 5.4 22 6.6 22 H13.4 C14.6 22 15.5 21 15.4 19.8 L14.4 9"/>
+    <path d="M6.4 22 L7.2 23.8 H12.8 L13.6 22"/>
+    <path d="M10 12.4 L11.3 15.2 L10 18 L8.7 15.2 Z" fill="#D8A56C" fill-opacity="0.4" stroke="#D8A56C" stroke-width="0.7"/>
+  </g>
+
+  <!-- Slender Crescent 2 (bottom-right) -->
+  <g transform="translate(128 128) rotate(24)" opacity="0.11">
+    <path d="M11 1 A9.2 9.2 0 1 0 17.5 14.8 A7 7 0 1 1 11 1 Z" fill="#D8A56C" fill-opacity="0.25" stroke="#D8A56C" stroke-width="0.95" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Delicate 4-Point Stars -->
+  <path d="M66 50 L67.6 54.4 L72 56 L67.6 57.6 L66 62 L64.4 57.6 L60 56 L64.4 54.4 Z" fill="none" stroke="#D8A56C" stroke-width="0.85" stroke-linejoin="round" opacity="0.13"/>
+  <path d="M118 102 L119.3 105.7 L123 107 L119.3 108.3 L118 112 L116.7 108.3 L113 107 L116.7 105.7 Z" fill="none" stroke="#D8A56C" stroke-width="0.8" stroke-linejoin="round" opacity="0.11"/>
+  <path d="M40 78 L41 80.5 L43.5 81.5 L41 82.5 L40 85 L39 82.5 L36.5 81.5 L39 80.5 Z" fill="#D8A56C" opacity="0.14"/>
+  <path d="M164 102 L164.8 104.2 L167 105 L164.8 105.8 L164 108 L163.2 105.8 L161 105 L163.2 104.2 Z" fill="#D8A56C" opacity="0.13"/>
+  <path d="M88 158 L89 160.8 L91.8 161.8 L89 162.8 L88 165.6 L87 162.8 L84.2 161.8 L87 160.8 Z" fill="none" stroke="#7FA58E" stroke-width="0.8" opacity="0.1"/>
+
+  <!-- Whisper-soft dust dots -->
+  <circle cx="122" cy="18" r="1.1" fill="#D8A56C" opacity="0.13"/>
+  <circle cx="18" cy="70" r="0.95" fill="#7FA58E" opacity="0.1"/>
+  <circle cx="152" cy="84" r="1" fill="#D8A56C" opacity="0.12"/>
+  <circle cx="62" cy="138" r="1.1" fill="#D8A56C" opacity="0.12"/>
+  <circle cx="108" cy="138" r="0.9" fill="#7FA58E" opacity="0.1"/>
+  <circle cx="164" cy="164" r="1" fill="#7FA58E" opacity="0.09"/>
+  <circle cx="10" cy="164" r="1" fill="#D8A56C" opacity="0.11"/>
+</svg>
+
