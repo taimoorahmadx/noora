@@ -8,54 +8,107 @@ Built for the **BuildGood Ramadan Global Buildathon** (Track 03: Productivity).
 
 ---
 
-## Architecture
+## Application Architecture
 
+<!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], arrows are -->|"label"|, all subgraphs closed by end, ids unique -->
 ```mermaid
-flowchart TB
-  subgraph Client["Client · React + TypeScript + Vite PWA"]
-    direction TB
-    Home["Home Screen<br/>Olive Tree · Streak · 30-Day Calendar"]
-    Worship["Worship Screen<br/>Dhikr · Duas · Quran · Sadaqah · Ask Qaf"]
-    Makeup["Make-Up Screen<br/>Qada Auto-Scheduler · .ics Export"]
-  end
+flowchart TD
+    subgraph Client["Client Layer - Vite 6 + React 18 PWA"]
+        Browser["Mobile and Desktop Browser"]
+        SW["Service Worker and Manifest"]
+    end
+    subgraph App["Application Layer - TypeScript SPA"]
+        Screens["Core Screens: Home, Worship, Make-Up"]
+        State["React Contexts: Planner and Audio"]
+        Scheduler["Qada Scheduler and ICS Export"]
+    end
+    subgraph Data["Data Layer - On-Device Only"]
+        LocalStore[("localStorage")]
+        DuasBundle[("Bundled Duas Data")]
+    end
+    subgraph Proxy["Serverless Proxy Layer - Vercel /api"]
+        QuranApi["Quran Audio and Chapters Proxy"]
+        CampApi["LaunchGood Campaigns Proxy"]
+        QafApi["Qaf Fiqh Search Proxy"]
+    end
+    subgraph External["External Partner APIs"]
+        QF["Quran Foundation API"]
+        LG["LaunchGood API"]
+        Qaf["Qaf Classical Books API"]
+    end
 
-  subgraph State["Local State & Core Logic (100% On-Device)"]
-    direction TB
-    PlannerCtx["PlannerContext<br/>localStorage"]
-    AudioCtx["AudioContext<br/>HTML5 Audio Stream"]
-    Scheduler["qadaScheduler.ts<br/>Eid & Cycle Avoidance"]
-    DuasData["src/data/duas.ts<br/>Offline Cited Duas"]
-  end
+    Browser -->|"loads"| Screens
+    Browser -.->|"caches assets"| SW
+    Screens -->|"reads and updates"| State
+    Screens -->|"generates plan"| Scheduler
+    State -->|"persists state"| LocalStore
+    Screens -->|"offline lookup"| DuasBundle
+    State -->|"audio stream"| QuranApi
+    Screens -->|"campaign list"| CampApi
+    Screens -->|"fiqh query"| QafApi
+    QuranApi -->|"OAuth2 HTTPS"| QF
+    CampApi -->|"HTTPS"| LG
+    QafApi -->|"API key HTTPS"| Qaf
+```
 
-  subgraph API["Vercel Serverless Proxies (/api/*)"]
-    direction TB
-    AQuran["/api/quran-audio & /api/chapters"]
-    ACamp["/api/campaigns"]
-    AQaf["/api/qaf-fiqh"]
-  end
+### Technology Stack Summary
 
-  subgraph External["Partner APIs (Server-Side Keys)"]
-    direction TB
-    QF["Quran Foundation API"]
-    LG["LaunchGood API"]
-    Qaf["Qaf API (8,000+ Books)"]
-  end
+| Layer | Technology | Version | Purpose |
+| --- | --- | --- | --- |
+| Client / UI | React + React DOM | 18.3.1 | Component-based mobile-first UI and desktop showcase |
+| Build Tooling | Vite + TypeScript | 6.0.3 / 5.6.3 | Dev server, type checking, and optimized production bundle |
+| Icons | lucide-react | 0.468.0 | Crisp UI iconography across screens and sheets |
+| PWA Shell | Web App Manifest + Service Worker | native | Installable standalone app with 192px and 512px icons |
+| On-Device Storage | localStorage | browser API | Private persistence for calendar, streak, dhikr, duas, and cycle |
+| Serverless Proxies | Vercel Functions (`/api/*`) | serverless TS | Secure server-side proxies for partner APIs |
 
-  Home --> PlannerCtx
-  Home --> Scheduler
-  Worship --> PlannerCtx
-  Worship --> AudioCtx
-  Worship --> DuasData
-  Makeup --> PlannerCtx
-  Makeup --> Scheduler
+## Component Relationships
 
-  AudioCtx --> AQuran
-  Worship --> ACamp
-  Worship --> AQaf
+<!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], arrows are -->|"label"|, all subgraphs closed by end, ids unique -->
+```mermaid
+flowchart LR
+    subgraph PresentationLayer["Presentation"]
+        cApp["AppShell"]
+        cHeader["AppHeader"]
+        cNav["BottomNav"]
+        cHome["ContinuityScreen"]
+        cWorship["IbadahScreen"]
+        cMakeup["QadaScreen"]
+        cSheets["Sheets: Duas, Sadaqah, Qaf, Share, Surah"]
+    end
+    subgraph BusinessLayer["Business Logic and State"]
+        cPlanner["PlannerContext"]
+        cAudio["AudioContext"]
+        cSched["qadaScheduler"]
+        cPartner["partnerApis"]
+    end
+    subgraph DataAccessLayer["Data Access"]
+        cDuas["duas.ts"]
+        cStorage[("localStorage")]
+    end
+    subgraph InfraLayer["Infrastructure"]
+        cPortal["sheetPortal"]
+        cProxy["Vercel /api Proxies"]
+    end
 
-  AQuran --> QF
-  ACamp --> LG
-  AQaf --> Qaf
+    cApp -->|"renders"| cHeader
+    cApp -->|"renders"| cNav
+    cApp -->|"routes tab"| cHome
+    cApp -->|"routes tab"| cWorship
+    cApp -->|"routes tab"| cMakeup
+    cHome -->|"reads state"| cPlanner
+    cHome -->|"computes streak"| cSched
+    cWorship -->|"reads state"| cPlanner
+    cWorship -->|"controls playback"| cAudio
+    cWorship -->|"opens"| cSheets
+    cMakeup -->|"reads state"| cPlanner
+    cMakeup -->|"builds schedule"| cSched
+    cSheets -->|"loads duas"| cDuas
+    cSheets -->|"queries"| cPartner
+    cAudio -->|"fetches audio"| cPartner
+    cPlanner -->|"saves"| cStorage
+    cPartner -->|"calls"| cProxy
+    cPortal -.->|"portals into phone frame"| cSheets
 ```
 
 A **Vite + React + TypeScript PWA** backed by lightweight Vercel Serverless proxies (`/api/*`) and persistent local-only state (`localStorage` — no account or cloud tracking required).

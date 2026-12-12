@@ -42,3 +42,7 @@ yarn-error.*
 
 # local demo recording artifacts & voiceovers
 demo/
+
+# local agent skills & assessment output
+.agents/
+.github/modernize/
