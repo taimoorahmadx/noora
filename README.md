@@ -8,7 +8,55 @@ Built for the **BuildGood Ramadan Global Buildathon** (Track 03: Productivity).
 
 ---
 
-## Features & Architecture
+## Architecture
+
+```mermaid
+flowchart TB
+  subgraph Client["Client · React + TypeScript + Vite PWA"]
+    direction TB
+    Home["Home Screen<br/>Olive Tree · Streak · 30-Day Calendar"]
+    Worship["Worship Screen<br/>Dhikr · Duas · Quran · Sadaqah · Ask Qaf"]
+    Makeup["Make-Up Screen<br/>Qada Auto-Scheduler · .ics Export"]
+  end
+
+  subgraph State["Local State & Core Logic (100% On-Device)"]
+    direction TB
+    PlannerCtx["PlannerContext<br/>localStorage"]
+    AudioCtx["AudioContext<br/>HTML5 Audio Stream"]
+    Scheduler["qadaScheduler.ts<br/>Eid & Cycle Avoidance"]
+    DuasData["src/data/duas.ts<br/>Offline Cited Duas"]
+  end
+
+  subgraph API["Vercel Serverless Proxies (/api/*)"]
+    direction TB
+    AQuran["/api/quran-audio & /api/chapters"]
+    ACamp["/api/campaigns"]
+    AQaf["/api/qaf-fiqh"]
+  end
+
+  subgraph External["Partner APIs (Server-Side Keys)"]
+    direction TB
+    QF["Quran Foundation API"]
+    LG["LaunchGood API"]
+    Qaf["Qaf API (8,000+ Books)"]
+  end
+
+  Home --> PlannerCtx
+  Home --> Scheduler
+  Worship --> PlannerCtx
+  Worship --> AudioCtx
+  Worship --> DuasData
+  Makeup --> PlannerCtx
+  Makeup --> Scheduler
+
+  AudioCtx --> AQuran
+  Worship --> ACamp
+  Worship --> AQaf
+
+  AQuran --> QF
+  ACamp --> LG
+  AQaf --> Qaf
+```
 
 A **Vite + React + TypeScript PWA** backed by lightweight Vercel Serverless proxies (`/api/*`) and persistent local-only state (`localStorage` — no account or cloud tracking required).
 
