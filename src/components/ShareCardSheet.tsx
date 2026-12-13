@@ -36,108 +36,164 @@ export function ShareCardSheet({ open, onClose }: ShareCardSheetProps) {
     canvas.height = H;
 
     // Theme colors
-    const bg = isDark ? '#0E1512' : '#FAF7F2';
-    const cardBg = isDark ? '#16201C' : '#FFFFFF';
-    const warmBg = isDark ? '#1D2823' : '#F6EFE4';
-    const fg = isDark ? '#F2EDE4' : '#1F2421';
-    const muted = isDark ? '#9AA69F' : '#6E746F';
-    const primary = isDark ? '#789985' : '#4F6B5B';
-    const amber = isDark ? '#D4A36A' : '#C98F52';
-    const border = isDark ? '#25342D' : '#E6DFD5';
+    const bg = isDark ? '#0D1411' : '#F2ECE1';
+    const cardBg = isDark ? '#151F1B' : '#FFFDFA';
+    const warmBg = isDark ? 'rgba(27, 39, 34, 0.88)' : 'rgba(237, 227, 211, 0.90)';
+    const fg = isDark ? '#F4EFE6' : '#1A211D';
+    const muted = isDark ? '#A9B6AF' : '#4B544F';
+    const primary = isDark ? '#7FA58E' : '#385747';
+    const amber = isDark ? '#D8A56C' : '#BD7B38';
+    const border = isDark ? '#24332C' : 'rgba(30, 45, 36, 0.16)';
 
-    // Background
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
+    let cancelled = false;
+    const treeImg = new Image();
+    const logoImg = new Image();
 
-    // Outer framed card
-    ctx.fillStyle = cardBg;
-    ctx.strokeStyle = border;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.roundRect(48, 48, W - 96, H - 96, 36);
-    ctx.fill();
-    ctx.stroke();
+    const drawCard = () => {
+      if (cancelled) return;
 
-    // Brand label (clean typography — stale crescent/olive canvas art removed)
-    ctx.fillStyle = muted;
-    ctx.font = '600 18px Inter, -apple-system, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('NOORA · FOR MUSLIM WOMEN', W / 2, 168);
+      // Background
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
 
-    ctx.fillStyle = fg;
-    ctx.font = '600 36px "Playfair Display", Georgia, serif';
-    ctx.fillText('Ramadan Continuity', W / 2, 224);
+      // Outer framed card
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(48, 48, W - 96, H - 96, 36);
+      ctx.fillStyle = cardBg;
+      ctx.fill();
+      ctx.clip();
 
-    // Hero Streak block
-    ctx.fillStyle = warmBg;
-    ctx.beginPath();
-    ctx.roundRect(96, 286, W - 192, 214, 28);
-    ctx.fill();
+      // Subtle olive-tree top wash (fades smoothly into cardBg)
+      if (treeImg.complete && treeImg.naturalWidth > 0) {
+        const cardW = W - 96;
+        const artH = 390;
+        const scale = Math.max(cardW / treeImg.naturalWidth, artH / treeImg.naturalHeight);
+        const drawW = treeImg.naturalWidth * scale;
+        const drawH = treeImg.naturalHeight * scale;
+        const drawX = 48 + (cardW - drawW) / 2;
+        const drawY = 48 + (artH - drawH) * 0.35;
 
-    ctx.fillStyle = primary;
-    ctx.font = '700 88px "Playfair Display", Georgia, serif';
-    ctx.fillText(`${continuityStreak}`, W / 2, 392);
+        ctx.save();
+        ctx.globalAlpha = isDark ? 0.32 : 0.38;
+        ctx.drawImage(treeImg, drawX, drawY, drawW, drawH);
+        ctx.restore();
 
-    ctx.fillStyle = fg;
-    ctx.font = '600 26px Inter, -apple-system, sans-serif';
-    ctx.fillText(
-      `Day${continuityStreak === 1 ? '' : 's'} Unbroken Streak`,
-      W / 2,
-      444
-    );
+        const fade = ctx.createLinearGradient(0, 48, 0, 48 + artH);
+        fade.addColorStop(0, isDark ? 'rgba(21, 31, 27, 0.18)' : 'rgba(255, 253, 250, 0.12)');
+        fade.addColorStop(0.55, isDark ? 'rgba(21, 31, 27, 0.72)' : 'rgba(255, 253, 250, 0.68)');
+        fade.addColorStop(1, cardBg);
+        ctx.fillStyle = fade;
+        ctx.fillRect(48, 48, cardW, artH + 2);
+      }
 
-    ctx.fillStyle = muted;
-    ctx.font = '500 18px Inter, -apple-system, sans-serif';
-    ctx.fillText(`Ramadan Day ${state.currentDay} of 30`, W / 2, 476);
+      ctx.restore();
 
-    // Stats grid
-    if (!hideCounts) {
-      const stats = [
-        { label: 'Fasted', value: `${fastedCount}` },
-        { label: 'Exempt', value: `${ramadanQadaCount}` },
-        { label: 'Qada Plan', value: `${totalQadaOwed}` },
-      ];
-      const boxW = 160;
-      const gap = 24;
-      const startX = (W - (boxW * 3 + gap * 2)) / 2;
-      stats.forEach((s, idx) => {
-        const x = startX + idx * (boxW + gap);
-        ctx.fillStyle = warmBg;
-        ctx.beginPath();
-        ctx.roundRect(x, 580, boxW, 118, 22);
-        ctx.fill();
-        ctx.fillStyle = fg;
-        ctx.font = '700 36px "Playfair Display", Georgia, serif';
-        ctx.fillText(s.value, x + boxW / 2, 636);
-        ctx.fillStyle = muted;
-        ctx.font = '500 16px Inter, -apple-system, sans-serif';
-        ctx.fillText(s.label, x + boxW / 2, 672);
-      });
-    } else {
+      // Crisp border stroke
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(48, 48, W - 96, H - 96, 36);
+      ctx.stroke();
+
+      // Small centered Noora logo mark
+      if (logoImg.complete && logoImg.naturalWidth > 0) {
+        const logoSize = 56;
+        ctx.drawImage(logoImg, (W - logoSize) / 2, 92, logoSize, logoSize);
+      }
+
+      // Brand label
+      ctx.fillStyle = muted;
+      ctx.font = '600 17px Inter, -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('NOORA · FOR MUSLIM WOMEN', W / 2, 182);
+
+      ctx.fillStyle = fg;
+      ctx.font = '600 36px "Playfair Display", Georgia, serif';
+      ctx.fillText('Ramadan Continuity', W / 2, 234);
+
+      // Hero Streak block
       ctx.fillStyle = warmBg;
       ctx.beginPath();
-      ctx.roundRect(96, 580, W - 192, 118, 22);
+      ctx.roundRect(96, 294, W - 192, 214, 28);
       ctx.fill();
+
+      ctx.fillStyle = primary;
+      ctx.font = '700 88px "Playfair Display", Georgia, serif';
+      ctx.fillText(`${continuityStreak}`, W / 2, 400);
+
       ctx.fillStyle = fg;
-      ctx.font = '500 22px Inter, -apple-system, sans-serif';
-      ctx.fillText('Consistency over perfection.', W / 2, 646);
-    }
-
-    // Sadaqah line if logged
-    if (state.sadaqahMealsGiven > 0) {
-      ctx.fillStyle = amber;
-      ctx.font = '600 19px Inter, -apple-system, sans-serif';
+      ctx.font = '600 26px Inter, -apple-system, sans-serif';
       ctx.fillText(
-        `${state.sadaqahMealsGiven} Iftar meal${state.sadaqahMealsGiven === 1 ? '' : 's'} shared`,
+        `Day${continuityStreak === 1 ? '' : 's'} Unbroken Streak`,
         W / 2,
-        742
+        452
       );
-    }
 
-    // Footer
-    ctx.fillStyle = muted;
-    ctx.font = 'italic 20px "Playfair Display", Georgia, serif';
-    ctx.fillText('Unbroken continuity. Guilt-free worship.', W / 2, 796);
+      ctx.fillStyle = muted;
+      ctx.font = '500 18px Inter, -apple-system, sans-serif';
+      ctx.fillText(`Ramadan Day ${state.currentDay} of 30`, W / 2, 484);
+
+      // Stats grid
+      if (!hideCounts) {
+        const stats = [
+          { label: 'Fasted', value: `${fastedCount}` },
+          { label: 'Exempt', value: `${ramadanQadaCount}` },
+          { label: 'Qada Plan', value: `${totalQadaOwed}` },
+        ];
+        const boxW = 160;
+        const gap = 24;
+        const startX = (W - (boxW * 3 + gap * 2)) / 2;
+        stats.forEach((s, idx) => {
+          const x = startX + idx * (boxW + gap);
+          ctx.fillStyle = warmBg;
+          ctx.beginPath();
+          ctx.roundRect(x, 580, boxW, 118, 22);
+          ctx.fill();
+          ctx.fillStyle = fg;
+          ctx.font = '700 36px "Playfair Display", Georgia, serif';
+          ctx.fillText(s.value, x + boxW / 2, 636);
+          ctx.fillStyle = muted;
+          ctx.font = '500 16px Inter, -apple-system, sans-serif';
+          ctx.fillText(s.label, x + boxW / 2, 672);
+        });
+      } else {
+        ctx.fillStyle = warmBg;
+        ctx.beginPath();
+        ctx.roundRect(96, 580, W - 192, 118, 22);
+        ctx.fill();
+        ctx.fillStyle = fg;
+        ctx.font = '500 22px Inter, -apple-system, sans-serif';
+        ctx.fillText('Consistency over perfection.', W / 2, 646);
+      }
+
+      // Sadaqah line if logged
+      if (state.sadaqahMealsGiven > 0) {
+        ctx.fillStyle = amber;
+        ctx.font = '600 19px Inter, -apple-system, sans-serif';
+        ctx.fillText(
+          `${state.sadaqahMealsGiven} Iftar meal${state.sadaqahMealsGiven === 1 ? '' : 's'} shared`,
+          W / 2,
+          742
+        );
+      }
+
+      // Footer
+      ctx.fillStyle = muted;
+      ctx.font = 'italic 20px "Playfair Display", Georgia, serif';
+      ctx.fillText('Unbroken continuity. Guilt-free worship.', W / 2, 796);
+    };
+
+    // Draw immediately, then redraw smoothly as local art loads
+    drawCard();
+    treeImg.onload = drawCard;
+    logoImg.onload = drawCard;
+    treeImg.src = isDark ? '/sanctuary/dark-stage2.jpg' : '/sanctuary/light-stage2.jpg';
+    logoImg.src = isDark ? '/logo-dark.png' : '/logo-light.png';
+
+    return () => {
+      cancelled = true;
+    };
   }, [open, isDark, hideCounts, continuityStreak, fastedCount, ramadanQadaCount, totalQadaOwed, state.currentDay, state.sadaqahMealsGiven]);
 
   if (!open) return null;
