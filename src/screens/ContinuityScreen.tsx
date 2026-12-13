@@ -157,8 +157,8 @@ export function ContinuityScreen() {
                       }
                     : isFuture
                       ? isDark
-                        ? { opacity: 0.46, cursor: 'default' }
-                        : { opacity: 0.85, color: '#5F6862', borderColor: 'rgba(30, 45, 36, 0.12)', cursor: 'default' }
+                        ? { opacity: 0.68, cursor: 'default' }
+                        : { opacity: 0.9, color: '#535C56', borderColor: 'rgba(30, 45, 36, 0.15)', cursor: 'default' }
                       : {}),
                 }}
               >

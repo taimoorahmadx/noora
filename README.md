@@ -4,8 +4,6 @@
 
 Built for the **BuildGood Ramadan Global Buildathon** (Track 03: Productivity).
 
-**[Live Demo → try-noora.vercel.app](https://try-noora.vercel.app)**
-
 ![Noora — Worship, Home & Make-Up](docs/preview.jpg)
 
 ---
