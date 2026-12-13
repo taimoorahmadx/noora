@@ -112,9 +112,9 @@ export function SanctuaryMascot({ mood, isDark = false }: SanctuaryMascotProps) 
 
   return (
     <div
+      className="sanctuary-scene"
       style={{
         width: '100%',
-        height: 148,
         position: 'relative',
         overflow: 'hidden',
         background: fadeTo,

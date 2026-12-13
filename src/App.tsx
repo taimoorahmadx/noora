@@ -34,6 +34,18 @@ function AppShell() {
         <span className="showcase-meta">
           BuildGood Ramadan Buildathon · Productivity
         </span>
+
+        <div className="showcase-qr-card">
+          <img
+            src="/qr-noora.png"
+            alt="QR code to open Noora on mobile"
+            className="showcase-qr-img"
+          />
+          <div className="showcase-qr-copy">
+            <span className="showcase-qr-title">Try on your phone</span>
+            <span className="showcase-qr-sub">Scan to open &amp; install the PWA</span>
+          </div>
+        </div>
       </aside>
 
       <div className="iphone-frame">

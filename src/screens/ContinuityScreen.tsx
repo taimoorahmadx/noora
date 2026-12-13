@@ -46,12 +46,12 @@ export function ContinuityScreen() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <div className="home-stack">
       {/* Editorial Hero (always warm amber sanctuary hue) */}
       <section className="hero-editorial exempt" style={{ display: 'flex', flexDirection: 'column', padding: 0, overflow: 'hidden' }}>
         <SanctuaryMascot mood={todayStatus} isDark={isDark} />
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '10px 14px 12px' }}>
+        <div className="hero-body">
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <LanternMascot
               state={isExemptToday ? 'exempt' : 'fasting'}

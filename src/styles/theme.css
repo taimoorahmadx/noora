@@ -1225,6 +1225,104 @@ input:focus-visible {
     color: rgba(145, 186, 161, 0.92);
     padding-top: 6px;
   }
+
+  .showcase-qr-card {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(21, 31, 27, 0.72);
+    border: 1px solid rgba(216, 165, 108, 0.24);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  }
+
+  .showcase-qr-img {
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: block;
+    background: #F4EFE6;
+  }
+
+  .showcase-qr-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .showcase-qr-title {
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #F4EFE6;
+    line-height: 1.2;
+  }
+
+  .showcase-qr-sub {
+    font-size: 12px;
+    color: rgba(244, 239, 230, 0.68);
+    line-height: 1.35;
+  }
+}
+
+/* Base layout hooks for Home vertical responsiveness */
+.sanctuary-scene {
+  height: 148px;
+}
+
+.home-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px 12px;
+}
+
+/* Short mobile viewports (e.g. 360x640): compress vertical rhythm so Home fits 100% without scroll */
+@media (max-width: 767px) and (max-height: 740px) {
+  .app-header {
+    padding: 8px 14px 8px;
+  }
+
+  .app-content {
+    padding: 6px 12px 68px;
+    gap: 8px;
+  }
+
+  .home-stack {
+    gap: 8px;
+  }
+
+  .sanctuary-scene {
+    height: 102px;
+  }
+
+  .hero-body {
+    gap: 5px;
+    padding: 7px 12px 8px;
+  }
+
+  .day-grid {
+    gap: 4px;
+  }
+
+  .day-cell {
+    height: 31px;
+    border-radius: 9px;
+    font-size: 11px;
+  }
+
+  .bottom-nav {
+    padding: 5px 8px 6px;
+  }
 }
 
 @media (min-width: 768px) {
