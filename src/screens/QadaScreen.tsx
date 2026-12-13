@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CalendarPlus, ChevronLeft, ChevronRight, Minus, Moon, Plus, SlidersHorizontal } from 'lucide-react';
+import { CalendarPlus, Check, ChevronLeft, ChevronRight, Minus, Moon, Plus, SlidersHorizontal } from 'lucide-react';
 import { LanternMascot } from '../components/LanternMascot';
 import { usePlanner } from '../context/PlannerContext';
 import { renderSheet } from '../utils/sheetPortal';
@@ -114,20 +114,20 @@ export function QadaScreen() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       {/* Hero Summary */}
-      <section className="card-warm" style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 16px' }}>
-        <LanternMascot state="qada" size={52} isDark={isDark} />
-        <div style={{ flex: 1 }}>
-          <div className="serif-title" style={{ fontSize: 24, lineHeight: 1.1 }}>
+      <section className="card-warm" style={{ display: 'flex', alignItems: 'center', gap: 11, padding: '13px 14px' }}>
+        <LanternMascot state="qada" size={44} isDark={isDark} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="serif-title" style={{ fontSize: 'clamp(19px, 5.4vw, 23px)', lineHeight: 1.12, whiteSpace: 'nowrap' }}>
             {totalQadaOwed} {dayWord}
           </div>
-          <p style={{ fontSize: 12.5, color: 'var(--amber-text)', fontWeight: 600, marginTop: 3 }}>
+          <p style={{ fontSize: 11.5, color: 'var(--amber-text)', fontWeight: 600, marginTop: 3, whiteSpace: 'nowrap' }}>
             {finishDateLabel}
           </p>
         </div>
 
         {/* Compact Past-Year Backlog Stepper */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
-          <span style={{ fontSize: 10.5, color: 'var(--muted-fg)' }}>Past backlog</span>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4, flexShrink: 0 }}>
+          <span style={{ fontSize: 10.5, color: 'var(--muted-fg)', whiteSpace: 'nowrap' }}>Past backlog</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <button
               type="button"
@@ -169,6 +169,10 @@ export function QadaScreen() {
                 textAlign: 'left',
                 border: `1.5px solid ${active ? 'var(--primary)' : 'var(--border)'}`,
                 background: active ? 'var(--primary-soft)' : 'var(--card)',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                height: '100%',
               }}
             >
               <div
@@ -176,11 +180,16 @@ export function QadaScreen() {
                   fontWeight: 600,
                   fontSize: 13,
                   color: active ? 'var(--primary)' : 'var(--fg)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 6,
                 }}
               >
-                {opt.label}
+                <span>{opt.label}</span>
+                {active && <Check size={14} strokeWidth={2.5} color="var(--primary)" style={{ flexShrink: 0 }} />}
               </div>
-              <div style={{ fontSize: 11, color: 'var(--muted-fg)', marginTop: 1 }}>
+              <div style={{ fontSize: 11, color: 'var(--muted-fg)', marginTop: 2 }}>
                 {SHORT_PACE_HINT[opt.id] ?? opt.description}
               </div>
             </button>
@@ -189,18 +198,19 @@ export function QadaScreen() {
       </div>
 
       {/* Dynamic Calendar Preview */}
-      <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '14px 16px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0 }}>
+      <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: '14px 14px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+          {/* Row 1: Centered month switcher */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
             <button
               type="button"
               onClick={() => setMonthOffset((m) => Math.max(0, m - 1))}
               disabled={monthOffset === 0}
               aria-label="Previous month"
               style={{
-                width: 24,
-                height: 24,
-                borderRadius: 7,
+                width: 28,
+                height: 28,
+                borderRadius: 8,
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -209,9 +219,9 @@ export function QadaScreen() {
                 cursor: monthOffset === 0 ? 'default' : 'pointer',
               }}
             >
-              <ChevronLeft size={14} />
+              <ChevronLeft size={16} />
             </button>
-            <h3 className="serif-title" style={{ fontSize: 15.5, whiteSpace: 'nowrap' }}>
+            <h3 className="serif-title" style={{ fontSize: 16.5, whiteSpace: 'nowrap' }}>
               {monthLabel}
             </h3>
             <button
@@ -220,9 +230,9 @@ export function QadaScreen() {
               disabled={monthOffset >= 11}
               aria-label="Next month"
               style={{
-                width: 24,
-                height: 24,
-                borderRadius: 7,
+                width: 28,
+                height: 28,
+                borderRadius: 8,
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -231,32 +241,35 @@ export function QadaScreen() {
                 cursor: monthOffset >= 11 ? 'default' : 'pointer',
               }}
             >
-              <ChevronRight size={14} />
+              <ChevronRight size={16} />
             </button>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+          {/* Row 2: Equal-width action buttons, never wrap */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
             <button
               type="button"
               onClick={handleExportIcs}
               disabled={schedule.length === 0}
               title="Add scheduled fasts to Apple, Google or Outlook Calendar"
               style={{
+                height: 34,
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 4,
-                padding: '5px 8px',
+                justifyContent: 'center',
+                gap: 6,
+                padding: '0 10px',
                 borderRadius: 10,
                 background: 'var(--primary)',
                 color: 'var(--primary-fg)',
-                fontSize: 10.5,
+                fontSize: 11.5,
                 fontWeight: 600,
-                flexShrink: 0,
+                whiteSpace: 'nowrap',
                 opacity: schedule.length === 0 ? 0.45 : 1,
                 cursor: schedule.length === 0 ? 'not-allowed' : 'pointer',
               }}
             >
-              <CalendarPlus size={12} />
+              <CalendarPlus size={13} />
               <span>Add to Cal</span>
             </button>
 
@@ -265,14 +278,17 @@ export function QadaScreen() {
               className="btn-ghost"
               onClick={() => setSettingsOpen(true)}
               style={{
-                padding: '5px 9px',
-                fontSize: 11,
+                height: 34,
+                justifyContent: 'center',
+                padding: '0 10px',
+                fontSize: 11.5,
+                whiteSpace: 'nowrap',
                 borderColor: state.cycleConfig.enabled ? 'var(--amber)' : 'var(--border)',
                 color: state.cycleConfig.enabled ? 'var(--amber-text)' : 'var(--fg)',
                 background: state.cycleConfig.enabled ? 'var(--amber-soft)' : 'var(--card)',
               }}
             >
-              <SlidersHorizontal size={12} />
+              <SlidersHorizontal size={13} />
               <span>{state.cycleConfig.enabled ? 'Edit Cycle' : 'Set Cycle'}</span>
             </button>
           </div>

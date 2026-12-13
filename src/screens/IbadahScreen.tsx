@@ -107,7 +107,10 @@ export function IbadahScreen() {
     incrementDhikr();
     setPulseKey((k) => k + 1);
     if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-      navigator.vibrate(isComplete ? [15, 40, 15] : 10);
+      const nextCount = activeCount + 1;
+      const isMilestone =
+        nextCount === 33 || nextCount === 100 || (hasTarget && nextCount >= activePhrase.target);
+      navigator.vibrate(isMilestone ? [18, 40, 22] : 10);
     }
   };
 
@@ -460,7 +463,7 @@ export function IbadahScreen() {
               </div>
               <div className="sheet-grabber" aria-hidden="true" />
               <div style={{ position: 'relative', zIndex: 2, width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                <div style={{ position: 'relative', minWidth: 0 }}>
+                <div style={{ position: 'relative', minWidth: 0, flex: 1 }}>
                   <button
                     type="button"
                     onClick={() => setDhikrMenuOpen((open) => !open)}
@@ -469,12 +472,13 @@ export function IbadahScreen() {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: 5,
-                      padding: '4px 8px 4px 2px',
+                      maxWidth: '100%',
+                      padding: '4px 6px 4px 2px',
                       borderRadius: 10,
                       color: 'var(--fg)',
                     }}
                   >
-                    <span className="serif-title" style={{ fontSize: 18, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 185 }}>
+                    <span className="serif-title" style={{ fontSize: 'clamp(15.5px, 4.5vw, 18px)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {activePhrase.label}
                     </span>
                     <ChevronDown
@@ -549,16 +553,18 @@ export function IbadahScreen() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
                   <button
                     type="button"
-                    className="btn-ghost"
+                    className="icon-btn"
+                    style={{ width: 32, height: 32, borderRadius: 10 }}
                     onClick={resetDhikr}
                     aria-label="Reset current dhikr count"
+                    title="Reset"
                   >
-                    <RotateCcw size={13} />
-                    <span>Reset</span>
+                    <RotateCcw size={14} />
                   </button>
                   <button
                     type="button"
                     className="btn-ghost"
+                    style={{ height: 32, padding: '0 12px' }}
                     onClick={() => {
                       setDhikrMenuOpen(false);
                       setDhikrOpen(false);
@@ -601,6 +607,22 @@ export function IbadahScreen() {
                   WebkitTapHighlightColor: 'transparent',
                 }}
               >
+                {displayArabic.length > 32 && (
+                  <p
+                    className="arabic-text"
+                    style={{
+                      fontSize: 20,
+                      lineHeight: 1.8,
+                      textAlign: 'center',
+                      padding: '4px 10px 0',
+                      maxWidth: 340,
+                      width: '100%',
+                    }}
+                  >
+                    {displayArabic}
+                  </p>
+                )}
+
                 <div
                   key={pulseKey}
                   className={`dhikr-ring-btn ${pulseKey > 0 ? 'pulse' : ''}`}
@@ -652,17 +674,19 @@ export function IbadahScreen() {
                     style={{ transition: 'stroke-dashoffset 200ms cubic-bezier(0.22, 1, 0.36, 1), stroke 250ms ease' }}
                   />
                 </svg>
-                <span
-                  className="arabic-text"
-                  style={{
-                    fontSize: displayArabic.length > 42 ? 13.5 : 22,
-                    lineHeight: displayArabic.length > 42 ? 1.45 : 1.25,
-                    maxWidth: 148,
-                    textAlign: 'center',
-                  }}
-                >
-                  {displayArabic}
-                </span>
+                {displayArabic.length <= 32 && (
+                  <span
+                    className="arabic-text"
+                    style={{
+                      fontSize: 22,
+                      lineHeight: 1.25,
+                      maxWidth: 148,
+                      textAlign: 'center',
+                    }}
+                  >
+                    {displayArabic}
+                  </span>
+                )}
                 {isComplete ? (
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: 4, gap: 2 }}>
                     <CheckCircle2 size={22} color="var(--amber)" />

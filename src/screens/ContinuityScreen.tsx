@@ -104,10 +104,11 @@ export function ContinuityScreen() {
               fontSize: 12,
               fontWeight: 600,
               color: 'var(--amber-text)',
+              whiteSpace: 'nowrap',
             }}
           >
-            <span>Today&apos;s worship: Dhikr, Quran &amp; Sadaqah</span>
-            <ArrowRight size={14} />
+            <span>Today&apos;s worship: Dhikr, Quran, Sadaqah</span>
+            <ArrowRight size={14} style={{ flexShrink: 0 }} />
           </button>
         </div>
       </section>

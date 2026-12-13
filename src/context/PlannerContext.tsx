@@ -296,7 +296,7 @@ export function PlannerProvider({ children }: { children: React.ReactNode }) {
     if (metaTheme) {
       metaTheme.setAttribute(
         'content',
-        state.themeMode === 'dark' ? '#0E1512' : '#FAF7F2'
+        state.themeMode === 'dark' ? '#0D1411' : '#F6F1E8'
       );
     }
     try {

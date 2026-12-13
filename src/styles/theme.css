@@ -214,6 +214,10 @@ input:focus-visible {
   z-index: 1;
 }
 
+.app-content.with-mini-player {
+  padding-bottom: 164px;
+}
+
 @keyframes tabFadeIn {
   from {
     opacity: 0;
@@ -369,10 +373,10 @@ input:focus-visible {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 10px 12px 9px;
+  padding: 8px 12px 7px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
   box-shadow: var(--shadow-float);
   overflow: hidden;
   animation: sheetSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1);

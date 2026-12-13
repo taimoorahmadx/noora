@@ -2,7 +2,7 @@ import { AppHeader } from './components/AppHeader';
 import { BackgroundMotifs } from './components/BackgroundMotifs';
 import { BottomNav } from './components/BottomNav';
 import { MiniPlayer } from './components/MiniPlayer';
-import { AudioProvider } from './context/AudioContext';
+import { AudioProvider, useAudio } from './context/AudioContext';
 import { PlannerProvider, usePlanner } from './context/PlannerContext';
 import { ContinuityScreen } from './screens/ContinuityScreen';
 import { IbadahScreen } from './screens/IbadahScreen';
@@ -10,6 +10,8 @@ import { QadaScreen } from './screens/QadaScreen';
 
 function AppShell() {
   const { activeTab } = usePlanner();
+  const { hasStarted, isPlaying } = useAudio();
+  const showMiniPlayer = activeTab !== 'ibadah' && (hasStarted || isPlaying);
 
   return (
     <div className="app-viewport">
@@ -51,7 +53,7 @@ function AppShell() {
 
           <BackgroundMotifs />
           <AppHeader />
-          <main className="app-content" key={activeTab}>
+          <main className={`app-content ${showMiniPlayer ? 'with-mini-player' : ''}`} key={activeTab}>
             {activeTab === 'continuity' && <ContinuityScreen />}
             {activeTab === 'ibadah' && <IbadahScreen />}
             {activeTab === 'qada' && <QadaScreen />}

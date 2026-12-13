@@ -85,8 +85,8 @@ export function FiqhQuickCheckSheet({
               </h3>
               <span style={{ fontSize: 11, color: 'var(--muted-fg)' }}>
                 {submittedSearch && source === 'qaf_api'
-                  ? 'Live Qaf Classical Library · 8,000+ books'
-                  : 'Classical Islamic library · 8,000+ books'}
+                  ? 'Live Qaf · 8,000+ classical books'
+                  : '8,000+ classical books'}
               </span>
             </div>
           </div>
@@ -112,7 +112,7 @@ export function FiqhQuickCheckSheet({
             <input
               type="text"
               className="input-field"
-              placeholder="Search fiqh questions or topics…"
+              placeholder="Ask a fiqh question…"
               value={searchInput}
               onChange={(e) => {
                 setSearchInput(e.target.value);
@@ -173,6 +173,9 @@ export function FiqhQuickCheckSheet({
               <BookOpen size={22} opacity={0.55} color="var(--amber-text)" />
               <p style={{ fontSize: 12.5, lineHeight: 1.55, maxWidth: 260 }}>
                 Search classical fiqh texts for any question — results appear here with cited sources.
+              </p>
+              <p style={{ fontSize: 11, opacity: 0.72, maxWidth: 250 }}>
+                For personal rulings, consult a qualified scholar.
               </p>
             </div>
           ) : loading ? (
