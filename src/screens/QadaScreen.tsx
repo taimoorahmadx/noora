@@ -112,9 +112,9 @@ export function QadaScreen() {
   const dayWord = totalQadaOwed === 1 ? 'Qada Fast' : 'Qada Fasts';
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <div className="qada-stack">
       {/* Hero Summary */}
-      <section className="card-warm" style={{ display: 'flex', alignItems: 'center', gap: 11, padding: '13px 14px' }}>
+      <section className="card-warm qada-hero">
         <LanternMascot state="qada" size={44} isDark={isDark} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div className="serif-title" style={{ fontSize: 'clamp(19px, 5.4vw, 23px)', lineHeight: 1.12, whiteSpace: 'nowrap' }}>
@@ -155,24 +155,18 @@ export function QadaScreen() {
       </section>
 
       {/* Tight 2x2 Pace Selector */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8 }}>
+      <div className="qada-cadence-grid">
         {CADENCE_OPTIONS.map((opt) => {
           const active = state.qadaCadence === opt.id;
           return (
             <button
               key={opt.id}
               type="button"
+              className="qada-cadence-btn"
               onClick={() => setQadaCadence(opt.id)}
               style={{
-                padding: '11px 12px',
-                borderRadius: 14,
-                textAlign: 'left',
                 border: `1.5px solid ${active ? 'var(--primary)' : 'var(--border)'}`,
                 background: active ? 'var(--primary-soft)' : 'var(--card)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                height: '100%',
               }}
             >
               <div
@@ -315,15 +309,8 @@ export function QadaScreen() {
             return (
               <div
                 key={dayNum}
+                className="qada-cal-cell"
                 style={{
-                  height: 42,
-                  borderRadius: 10,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: 12,
-                  lineHeight: 1.05,
                   fontWeight: dayKind || isEid ? 700 : 500,
                   background: isPlanned
                     ? 'var(--primary)'
